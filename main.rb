@@ -8,19 +8,6 @@ def env_has_key(key)
   !ENV[key].nil? && ENV[key] != '' ? ENV[key] : abort("Missing #{key}.")
 end
 
-project_path = env_has_key('AC_REPOSITORY_DIR')
-access_token = env_has_key('AC_CODE_PUSH_TOKEN')
-app_name = env_has_key('AC_CODE_PUSH_APP_NAME')
-deployment_name = env_has_key('AC_CODE_PUSH_DEPLOYMENT_NAME')
-platform_type = %w[apk aab].include?(ENV['AC_OUTPUT_TYPE']&.downcase) ? 'android' : 'ios'
-target_version = env_has_key('AC_CODE_PUSH_TARGET_BINARY_VERSION')
-server_url = get_env_variable('AC_CODE_PUSH_SERVER_URL')
-auth_url = get_env_variable('AC_CODE_PUSH_AUTH_URL')
-description = get_env_variable('AC_CODE_PUSH_DESCRIPTION')
-rollout_percentage = get_env_variable('AC_CODE_PUSH_ROLLOUT_PERCENTAGE')
-extra_arguments = get_env_variable('AC_CODE_PUSH_EXTRA_ARGUMENTS')
-code_push = "appcircle-code-push"
-
 
 def run_command(cmd)
   puts "@@[command] #{cmd}"
@@ -44,6 +31,21 @@ def run_command(cmd)
 end
 
 
+if __FILE__ == $PROGRAM_NAME
+
+project_path = env_has_key('AC_REPOSITORY_DIR')
+access_token = env_has_key('AC_CODE_PUSH_TOKEN')
+app_name = env_has_key('AC_CODE_PUSH_APP_NAME')
+deployment_name = env_has_key('AC_CODE_PUSH_DEPLOYMENT_NAME')
+platform_type = %w[apk aab].include?(ENV['AC_OUTPUT_TYPE']&.downcase) ? 'android' : 'ios'
+target_version = env_has_key('AC_CODE_PUSH_TARGET_BINARY_VERSION')
+server_url = get_env_variable('AC_CODE_PUSH_SERVER_URL')
+auth_url = get_env_variable('AC_CODE_PUSH_AUTH_URL')
+description = get_env_variable('AC_CODE_PUSH_DESCRIPTION')
+rollout_percentage = get_env_variable('AC_CODE_PUSH_ROLLOUT_PERCENTAGE')
+extra_arguments = get_env_variable('AC_CODE_PUSH_EXTRA_ARGUMENTS')
+code_push = "appcircle-code-push"
+
 run_command("sudo npm install -g @appcircle/codepush-cli")
 
 if !server_url.to_s.empty? && !auth_url.to_s.empty?
@@ -65,3 +67,5 @@ release_cmd << extra_arguments if extra_arguments
 Dir.chdir(project_path) do
   run_command(release_cmd.join(' '))
 end
+
+end # if __FILE__ == $PROGRAM_NAME
