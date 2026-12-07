@@ -17,3 +17,13 @@ Appcircle CodePush component lets you deliver over-the-air updates to your React
 - `AC_CODE_PUSH_DESCRIPTION`: This parameter provides an optional changelog for the deployment.
 - `AC_CODE_PUSH_ROLLOUT_PERCENTAGE`: This parameter specifies the percentage of users (as an integer between 1 and 100) that should be eligible to receive this update.
 - `AC_CODE_PUSH_EXTRA_ARGUMENTS`: Extra command line arguments for Appcircle CodePush CLI command. For example, add `--debug` for verbose logs.
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library. No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+The tests never install or run the real CodePush CLI. A pass/fail summary and a coverage report are printed at the end of each run.
